@@ -2,6 +2,10 @@
 
 This is the working product for the attendee growth assignment. It uses **Challenge A: Attendee Growth**. The presentation contains exactly three strategy slides, as requested.
 
+## Completed product
+
+Built the CampusFest Growth Center as an interactive attendee-growth dashboard and analyst. The app includes campaign and funnel analysis, editable goals and plans, scenario projections, a task queue, Markdown-formatted Groq responses with confirm-before-add task proposals, workbook upload/restore, and saved workspace/chat state. The source workbook, assignment statement, strategy PDF, and presentation are included in this repository.
+
 ## Track decision
 
 Challenge A is easier to substantiate with the supplied workbooks. The attendee file includes person IDs, status history, marketing activity, and check-in events. Challenge B has a sponsorship pipeline, but its field guide says confirmed opportunity value is not cash collected and there is no receipt model. The assignment asks for cash collected, so sponsorship needs additional payment evidence before it can be proved.
@@ -91,29 +95,7 @@ Evidence for the shift: show-up differs across campaigns, Pearson χ²(6) = 253.
 - **Data:** the active workbook, download of the original, upload of a replacement `.xlsx` (validated, then every aggregate and the SQL copy are rebuilt), restore, and record-count audit.
 - **Persistence:** workspace state, chat threads, messages and memories live in `data/workspace.db` (SQLite) on the server, with a browser copy as backup.
 
-## Deploy the app
-
-This is a small Python web app with a server-side Groq API and SQLite persistence. GitHub Pages cannot run its Python backend or persist SQLite writes. The included `render.yaml` deploys it as a native Python web service on Render and attaches a 1 GB persistent disk for workspace state and uploaded workbooks. The Render Starter service and disk are paid resources; do not deploy without reviewing their current pricing. The service does not use the repository's optional Dockerfile.
-
-1. Push this repository to GitHub.
-2. In Render, choose **New + ? Blueprint**, connect `SHUSMIT/risa_labs`, and deploy the `render.yaml` blueprint.
-3. In the Render service environment settings, set `GROQ_API_KEY` to a valid key. The key is not stored in GitHub or embedded in the Docker image.
-4. Open the Render URL. Workspace edits, chat history, and uploaded workbook state are stored under `/var/data` on the persistent disk.
-
-If you choose a host other than Render, mount persistent storage and set `CAMPUSFEST_DATA_DIR` to its mount path. Without persistent storage, the app can run but SQLite workspace changes may disappear when the instance is replaced. The included attendee workbook is used to rebuild the read-only analytics database at startup.
-
-## Run locally
-
-Requirements: Python 3.10+ (standard library only) and a browser.
-
-```powershell
-python prepare_data.py      # builds data.json + dataset.db from the workbook
-python serve.py             # http://127.0.0.1:8000 (local analyst unless Groq env is configured)
-```
-
-For local live chat, copy `.env.example` to `.env` and set `GROQ_API_KEY`, or set it in your shell before launching. The key is read by the server and is never sent to the browser. `run_with_groq.ps1` starts at `http://127.0.0.1:8001`; it does not contain a credential. Models are tried in order: `openai/gpt-oss-120b`, then `openai/gpt-oss-20b`, then `qwen/qwen3.8-27b`; override with `GROQ_MODELS`. Set the port with `PORT`.
-
-## Testing done (26 Nov 2026; Growth Center rerun 7 Dec 2026)
+## Validation and tests (7 Dec 2026)
 
 - Every headline number was recomputed independently with pandas from the raw workbook and matched: 3,625 / 2,800 / 2,500 / 2,050 / 1,925 / 125 walk-ins / ₹2,74,000; per-campaign spend, attendees, show-up and cost; χ²; the 725 people who attended both days.
 - Headless-browser runs (Edge + Playwright) covered every page with no script errors; changed-data edits (Paid Social attended 340 → 500 updated totals to 2,210, cost to ₹186 and the call to Change, both in the UI and in the analyst); task proposal → confirm → work queue; reload persistence of edits, threads, messages and memory; workbook upload (goal 2,500, spend ₹2,84,000 rebuilt everywhere) and restore.
