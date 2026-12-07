@@ -119,7 +119,7 @@ The current top-level CampusFest Growth Center was checked in headless Edge agai
 
 ## Known limits
 
-- **One plan model.** The dashboard (`app.js` `planModel`), `analysis/build_deck.py` and the deck all use the power-law model above (base 2,449; stretch 3,237). `analysis/target_model.py` is an earlier, separate tiered-saturation model (base about 2,535 at ₹2.8L; stretch about 3,381). It is kept for reference only, is not used by the app or deck, and should not be quoted next to the figures above.
+- **One plan model.** The dashboard (`app.js` `planModel`) and the deck both use the power-law model above (base 2,449; stretch 3,237). `analysis/target_model.py` is an earlier, separate tiered-saturation model (base about 2,535 at ₹2.8L; stretch about 3,381). It is kept for reference only, is not used by the app or deck, and should not be quoted next to the figures above.
 - The data is a fictional single event. Campaign attribution is first-touch and observational, not causal lift.
 - β and the show-up lift are assumptions, shown as editable inputs with sensitivity.
 - Venue capacity, ticket economics, attendee college and demographics, and unique reach are not in the workbook.
@@ -129,4 +129,4 @@ The current top-level CampusFest Growth Center was checked in headless Edge agai
 
 ## Presentation outputs
 
-- `Attendee_Growth_Strategy.pptx` / `.pdf`: exactly three slides (Aim, Bets, Prove), using the same plan model as the dashboard (the PDF is converted from the .pptx). This is the v3 deck, reconciled with the data and model on 7 Dec 2026. `analysis/build_deck.py` generated the earlier layout and does not reproduce v3, so treat the .pptx as the source of truth for the deck.
+- `Attendee_Growth_Strategy.pptx` / `.pdf`: exactly three slides (Aim, Bets, Prove), using the same plan model as the dashboard (the PDF is converted from the .pptx). This is the v3 deck, reconciled with the data and model on 7 Dec 2026. The deck is edited directly; there is no generator script.
