@@ -44,7 +44,7 @@ The analysis script is `deep_analysis.py`; it regenerates `analysis/DATA_AUDIT.m
 
 Among latest-confirmed external registrants, campaign show-up differs descriptively: Pearson chi-square(6)=253.79, p=6.36e-52. This is not causal: campaign choice is not randomized, groups differ, and the event is synthetic and singular. Pairwise tests are exploratory and Holm-adjusted, so every budget move below is paired with a test and a stop rule. Wilson intervals describe binomial uncertainty conditional on treating this single synthetic process as a future cohort; they are not population confidence intervals for a real festival.
 
-Run one person-level 1:1 randomized test of a single 24-hour logistics reminder against business-as-usual communication. The primary outcome is verified unique external attendance among all randomized confirmed registrants (intention-to-treat), stratified by first-touch campaign. The planning baseline is 77.0%; the historical 2,500-person cohort supports a design of 1,250 per arm, giving about 80% power for a +4.6 percentage-point difference at two-sided alpha=.05. This sample volume is a planning input, not proof of future reach. See the full sample-size calculation in `analysis/DATA_AUDIT.md`.
+Run one person-level 1:1 randomized test of a single 24-hour logistics reminder against business-as-usual communication. The primary outcome is verified unique external attendance among all randomized confirmed registrants (intention-to-treat), stratified by first-touch campaign. The planning baseline is 77.0%; the historical 2,500-person cohort supports 1,250 per arm, giving about 80% power for a +4.6 percentage-point difference at two-sided alpha=.05. The base-case plan has about 2,791 confirmed registrants (1,395 per arm), which detects about +4.5 points at 80% power; the two figures are the same design at different cohort sizes. This sample volume is a planning input, not proof of future reach. See the full sample-size calculation in `analysis/DATA_AUDIT.md`.
 
 A cluster-randomized study at one VA medical-center conference reported a +4.0pp adjusted attendance difference (95% CI 0.5–7.6). Its clinical recurring-conference setting differs from a college festival; use it as context for testing reminders, not as this experiment's expected lift. [VA conference RCT](https://pmc.ncbi.nlm.nih.gov/articles/PMC10984682/).
 
@@ -57,13 +57,14 @@ The **Plan & bets** page and the deck use one model:
 - **Calibration:** with 2025 spend and lift 0 it returns exactly 2,050.
 - **β = 0.6 (diminishing returns)** is an assumption. Daily marketing data cannot estimate it: a campaign fixed-effects regression of log registration starts on log spend gives an elasticity of −0.20 (95% CI −0.70 to 0.30, n = 56 days). Sensitivity: base 2,301–2,631 and stretch 2,777–3,822 for β between 0.4 and 0.8.
 - **Show-up lift:** +2 pts in the base case and +4 pts in the stretch case. Context: in a cluster-randomized trial, reminder pages raised attendance by 4.0 pts (95% CI 0.5–7.6) ([Ganatra et al., 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10984682/)). That trial was a medical conference, so the lift is tested before it is relied on.
+- **Uncertainty (deck slide 1):** a 20,000-run Monte Carlo around the base case varies β uniformly 0.4–0.8, show-up lift 0–4 pts, conversion ±10%, and draws channel show-up from its sampling uncertainty. About 93% of runs reach 2,200 or more (about 7% fall below); the 90% range is 2,180–2,739; the joint bad case (β 0.4, no lift, conversion −10%) gives about 2,036. The simulation script is not in this repository; these figures reproduce from the stated assumptions. All ranges are assumptions.
 - **Capacity:** 69.8% of 2025 attendees came on the peak day (1,430 of 2,050). Peak-day load is checked against an editable venue assumption of 2,500 per day.
 
 | Scenario | Budget | Identified | Registered | Confirmed | Attendees | ₹ per attendee (full budget) | Peak day |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 2025 actual | ₹2,74,000 | 3,625 | 2,800 | 2,500 | 2,050 | ₹134 | 1,430 |
-| Base | ₹3,00,000 (₹2.85L allocated + ₹15k reserve) | 3,856 | 3,083 | 2,791 | **2,449** | ₹123 | 1,709 |
-| Stretch | ₹4,50,000 (₹4.35L + ₹15k reserve) | 4,936 | 3,993 | 3,623 | **3,237** | ₹139 | 2,258 |
+| Base | ₹3,00,000 (₹2.85L modelled spend incl. ₹10k reminder + ₹15k reserve) | 3,856 | 3,083 | 2,791 | **2,449** | ₹123 | 1,709 |
+| Stretch | ₹4,50,000 (₹4.35L modelled spend incl. ₹15k reminder + ₹15k reserve) | 4,936 | 3,993 | 3,623 | **3,237** | ₹139 | 2,258 |
 
 ## Five ranked bets (base case, incremental vs 2025)
 
@@ -79,7 +80,7 @@ Rank = extra attendees per extra ₹1,000 × confidence (0.5–0.8, based on 202
 | ✕ | Paid social: retargeting only | −106 | −53 | ₹50k (−₹43k) | — |
 | ✕ | Creator partners held at ₹20k | −84 | −84 | ₹20k (−₹39k) | — |
 
-Evidence for the shift: show-up differs across campaigns, Pearson χ²(6) = 253.8, p = 6.4e−52. In Holm-adjusted Fisher tests, each of the top five campaigns beats Paid Social and Creators (adjusted p < 1e−8). Attribution is first-touch and observational, so every bet carries a test and a stop rule (slide 3).
+Evidence for the shift: show-up differs across campaigns, Pearson χ²(6) = 253.8, p = 6.4e−52. In Holm-adjusted Fisher tests, each of the top five campaigns beats Paid Social and Creators (adjusted p < 1e−8). Creators vs Paid Social is inconclusive (60.3% vs 58.6%, raw p = 0.66, Holm-adjusted p = 1.0): that is no evidence of a difference, not evidence they are equal. Attribution is first-touch and observational, so every bet carries a test and a stop rule (slide 3).
 
 **Show-up test design:** 1:1 person-level randomization of about 2,791 confirmed registrants, stratified by channel. The analysis is an intention-to-treat difference with a Newcombe-Wilson 95% CI. With 1,395 per arm, the test detects ≥ 4.5 pts at 80% power from a 77.0% baseline.
 
@@ -118,6 +119,7 @@ The current top-level CampusFest Growth Center was checked in headless Edge agai
 
 ## Known limits
 
+- **One plan model.** The dashboard (`app.js` `planModel`), `analysis/build_deck.py` and the deck all use the power-law model above (base 2,449; stretch 3,237). `analysis/target_model.py` is an earlier, separate tiered-saturation model (base about 2,535 at ₹2.8L; stretch about 3,381). It is kept for reference only, is not used by the app or deck, and should not be quoted next to the figures above.
 - The data is a fictional single event. Campaign attribution is first-touch and observational, not causal lift.
 - β and the show-up lift are assumptions, shown as editable inputs with sensitivity.
 - Venue capacity, ticket economics, attendee college and demographics, and unique reach are not in the workbook.

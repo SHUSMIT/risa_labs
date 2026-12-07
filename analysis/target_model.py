@@ -8,7 +8,9 @@ Method
      Spend below the 2025 level keeps the best-performing slice: cost per confirmation x 0.85.
   3. Attendance = confirmations x (channel's 2025 show-up rate + show-up uplift), capped at 95%.
   4. Verified walk-ins are added; peak-day load uses the 2025 day-1 share of unique attendees.
-The same equations drive the dashboard's Plan page (app.js: projectPlan).
+LEGACY / reference only: this tiered model is NOT the one used by the dashboard (app.js planModel,
+power-law with beta = 0.6) or the deck (analysis/build_deck.py). Its base case (~2,535) therefore differs
+from the deck's 2,449; see README "Plan model".
 """
 import json
 from pathlib import Path
