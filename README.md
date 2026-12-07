@@ -93,7 +93,7 @@ Evidence for the shift: show-up differs across campaigns, Pearson χ²(6) = 253.
 
 ## Deploy the app
 
-This is a small Python web app with a server-side Groq API and SQLite persistence. GitHub Pages cannot run its Python backend or persist SQLite writes. The included `render.yaml` deploys it as one Docker web service on Render and attaches a 1 GB persistent disk for workspace state and uploaded workbooks. The Render Starter service and disk are paid resources; do not deploy without reviewing their current pricing.
+This is a small Python web app with a server-side Groq API and SQLite persistence. GitHub Pages cannot run its Python backend or persist SQLite writes. The included `render.yaml` deploys it as a native Python web service on Render and attaches a 1 GB persistent disk for workspace state and uploaded workbooks. The Render Starter service and disk are paid resources; do not deploy without reviewing their current pricing. The service does not use the repository's optional Dockerfile.
 
 1. Push this repository to GitHub.
 2. In Render, choose **New + ? Blueprint**, connect `SHUSMIT/risa_labs`, and deploy the `render.yaml` blueprint.

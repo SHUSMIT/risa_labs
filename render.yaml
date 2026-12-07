@@ -1,8 +1,11 @@
 ﻿services:
   - type: web
     name: campusfest-growth-center
-    runtime: docker
+    runtime: python
     plan: starter
+    buildCommand: python -m py_compile serve.py prepare_data.py
+    startCommand: python serve.py
+    healthCheckPath: /api/status
     disk:
       name: campusfest-data
       mountPath: /var/data
