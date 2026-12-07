@@ -96,7 +96,7 @@ Evidence for the shift: show-up differs across campaigns, Pearson χ²(6) = 253.
 - **Data:** the active workbook, download of the original, upload of a replacement `.xlsx` (validated, then every aggregate and the SQL copy are rebuilt), restore, and record-count audit.
 - **Persistence:** workspace state, chat threads, messages and memories live in `data/workspace.db` (SQLite) on the server, with a browser copy as backup.
 
-## Validation and tests (7 Dec 2026)
+## Validation and tests
 
 - Every headline number was recomputed independently with pandas from the raw workbook and matched: 3,625 / 2,800 / 2,500 / 2,050 / 1,925 / 125 walk-ins / ₹2,74,000; per-campaign spend, attendees, show-up and cost; χ²; the 725 people who attended both days.
 - Headless-browser runs (Edge + Playwright) covered every page with no script errors; changed-data edits (Paid Social attended 340 → 500 updated totals to 2,210, cost to ₹186 and the call to Change, both in the UI and in the analyst); task proposal → confirm → work queue; reload persistence of edits, threads, messages and memory; workbook upload (goal 2,500, spend ₹2,84,000 rebuilt everywhere) and restore.
@@ -113,7 +113,7 @@ Evidence for the shift: show-up differs across campaigns, Pearson χ²(6) = 253.
   - Windows console encoding crashing requests
   - past due dates on drafted tasks
 
-### Restored app verification (7 Dec 2026)
+### Restored app verification
 
 The current top-level CampusFest Growth Center was checked in headless Edge against an isolated server and temporary database. The live Groq request and formatted response passed; task proposals remained pending until confirmed. The UI run covered dashboard navigation/export, goal and gap edits, campaign edits and thresholds, every plan input and preset, planned campaign add/edit/delete, task add/edit/delete/tick/status/filter/owner, server state sync, and reload persistence. `analysis/verify_app.cjs`, `analysis/verify_chat.py`, and Python/JavaScript syntax checks also passed. See `analysis/CHATBOT_RUNTIME.md`.
 
@@ -129,4 +129,4 @@ The current top-level CampusFest Growth Center was checked in headless Edge agai
 
 ## Presentation outputs
 
-- `Attendee_Growth_Strategy.pptx` / `.pdf`: exactly three slides (Aim, Bets, Prove), using the same plan model as the dashboard (the PDF is converted from the .pptx). This is the v3 deck, reconciled with the data and model on 7 Dec 2026. The deck is edited directly; there is no generator script.
+- `Attendee_Growth_Strategy.pptx` / `.pdf`: exactly three slides (Aim, Bets, Prove), using the same plan model as the dashboard (the PDF is converted from the .pptx).
