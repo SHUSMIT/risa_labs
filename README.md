@@ -129,4 +129,4 @@ The current top-level CampusFest Growth Center was checked in headless Edge agai
 
 ## Presentation outputs
 
-- `Attendee_Growth_Strategy.pptx` / `.pdf`: exactly three slides (Aim, Bets, Prove), built by `analysis/build_deck.py` from `data.json` with the same model as the dashboard.
+- `Attendee_Growth_Strategy.pptx` / `.pdf`: exactly three slides (Aim, Bets, Prove), using the same plan model as the dashboard (the PDF is converted from the .pptx). This is the v3 deck, reconciled with the data and model on 7 Dec 2026. `analysis/build_deck.py` generated the earlier layout and does not reproduce v3, so treat the .pptx as the source of truth for the deck.
