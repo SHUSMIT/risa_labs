@@ -1,0 +1,188 @@
+{
+ "base": {
+  "rows": [
+   {
+    "id": "C01",
+    "name": "Campus Ambassadors",
+    "spend": 60000,
+    "hist_spend": 42000,
+    "confirmed": 608.5714285714286,
+    "showup": 0.8525,
+    "attended": 518.8071428571428,
+    "hist_att": 390,
+    "cpa": 115.64991119738963
+   },
+   {
+    "id": "C02",
+    "name": "Paid Social",
+    "spend": 40000,
+    "hist_spend": 93000,
+    "confirmed": 293.48513598987984,
+    "showup": 0.6262068965517241,
+    "attended": 183.78241619228336,
+    "hist_att": 340,
+    "cpa": 217.6486784140969
+   },
+   {
+    "id": "C03",
+    "name": "Creator Partners",
+    "spend": 15000,
+    "hist_spend": 59000,
+    "confirmed": 86.73978065802594,
+    "showup": 0.643448275862069,
+    "attended": 55.81256231306083,
+    "hist_att": 175,
+    "cpa": 268.75669882100743
+   },
+   {
+    "id": "C04",
+    "name": "College Partnerships",
+    "spend": 75000,
+    "hist_spend": 31000,
+    "confirmed": 755.8870967741935,
+    "showup": 0.95,
+    "attended": 718.0927419354838,
+    "hist_att": 385,
+    "cpa": 104.4433338761392
+   },
+   {
+    "id": "C05",
+    "name": "Student Referrals",
+    "spend": 40000,
+    "hist_spend": 19000,
+    "confirmed": 534.0350877192982,
+    "showup": 0.899375,
+    "attended": 480.29780701754385,
+    "hist_att": 275,
+    "cpa": 83.28166278414616
+   },
+   {
+    "id": "C06",
+    "name": "Organic Search",
+    "spend": 18000,
+    "hist_spend": 14000,
+    "confirmed": 265.17857142857144,
+    "showup": 0.9066666666666667,
+    "attended": 240.42857142857147,
+    "hist_att": 195,
+    "cpa": 74.86631016042779
+   },
+   {
+    "id": "C07",
+    "name": "Community Groups",
+    "spend": 22000,
+    "hist_spend": 16000,
+    "confirmed": 228.359375,
+    "showup": 0.9318918918918919,
+    "attended": 212.80625,
+    "hist_att": 165,
+    "cpa": 103.38042233252078
+   }
+  ],
+  "confirmed": 2772.256476141398,
+  "registrations": 3104.9272532783657,
+  "identified": 4144.771890405027,
+  "attended_registered": 2410.027491744086,
+  "walkins": 125,
+  "attended": 2535.027491744086,
+  "media_spend": 270000,
+  "spend": 280000,
+  "reserve": 20000,
+  "cpa": 110.45245107277374,
+  "peak_day": 1768.3362503385574,
+  "day1_share": 0.697560975609756
+ },
+ "stretch": {
+  "rows": [
+   {
+    "id": "C01",
+    "name": "Campus Ambassadors",
+    "spend": 85000,
+    "hist_spend": 42000,
+    "confirmed": 784.7619047619048,
+    "showup": 0.8825000000000001,
+    "attended": 692.5523809523811,
+    "hist_att": 390,
+    "cpa": 122.73439863582604
+   },
+   {
+    "id": "C02",
+    "name": "Paid Social",
+    "spend": 40000,
+    "hist_spend": 93000,
+    "confirmed": 293.48513598987984,
+    "showup": 0.656206896551724,
+    "attended": 192.58697027197974,
+    "hist_att": 340,
+    "cpa": 207.6983709931687
+   },
+   {
+    "id": "C03",
+    "name": "Creator Partners",
+    "spend": 15000,
+    "hist_spend": 59000,
+    "confirmed": 86.73978065802594,
+    "showup": 0.673448275862069,
+    "attended": 58.41475573280161,
+    "hist_att": 175,
+    "cpa": 256.784434203789
+   },
+   {
+    "id": "C04",
+    "name": "College Partnerships",
+    "spend": 120000,
+    "hist_spend": 31000,
+    "confirmed": 1009.9193548387098,
+    "showup": 0.95,
+    "attended": 959.4233870967743,
+    "hist_att": 385,
+    "cpa": 125.07512492802715
+   },
+   {
+    "id": "C05",
+    "name": "Student Referrals",
+    "spend": 70000,
+    "hist_spend": 19000,
+    "confirmed": 744.561403508772,
+    "showup": 0.9293750000000001,
+    "attended": 691.976754385965,
+    "hist_att": 275,
+    "cpa": 101.1594675056902
+   },
+   {
+    "id": "C06",
+    "name": "Organic Search",
+    "spend": 25000,
+    "hist_spend": 14000,
+    "confirmed": 335.49107142857144,
+    "showup": 0.9366666666666668,
+    "attended": 314.2433035714286,
+    "hist_att": 195,
+    "cpa": 79.55619011088143
+   },
+   {
+    "id": "C07",
+    "name": "Community Groups",
+    "spend": 30000,
+    "hist_spend": 16000,
+    "confirmed": 286.171875,
+    "showup": 0.95,
+    "attended": 271.86328125,
+    "hist_att": 165,
+    "cpa": 110.34958403379456
+   }
+  ],
+  "confirmed": 3541.130526185864,
+  "registrations": 3966.0661893281676,
+  "identified": 5334.639262969503,
+  "attended_registered": 3181.06083326133,
+  "walkins": 200,
+  "attended": 3381.06083326133,
+  "media_spend": 385000,
+  "spend": 400000,
+  "reserve": 0,
+  "cpa": 118.30606419884047,
+  "peak_day": 2358.496093445708,
+  "day1_share": 0.697560975609756
+ }
+}

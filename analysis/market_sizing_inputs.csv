@@ -1,0 +1,8 @@
+metric,value,unit,source_or_formula,interpretation
+Bengaluru Urban total HE enrolment,800000,"students, rounded","AISHE-derived district profile; 2023-24 database, as of Aug 2025","Broad denominator, not eligible/reachable audience"
+Bengaluru Urban private HE enrolment,600000,"students, rounded","AISHE-derived district profile; 2023-24 database, as of Aug 2025",Broad private-HEI denominator
+Share in five private HEI clusters,0.579,proportion,AISHE-derived district profile,"Geographic concentration, not event demand"
+Five-cluster private enrolment proxy,347400,"students, approximate","600,000 x 57.9%",Proxy market only; eligibility/reach not known
+Attendance goal share of total HE enrolment,0.00275,proportion,"2,200 / 800,000",Scale check only
+Attendance goal share of private HE enrolment,0.0036666666666666666,proportion,"2,200 / 600,000",Scale check only
+Attendance goal share of five-cluster proxy,0.0063327576280944155,proportion,"2,200 / 347,400",Scale check only; not forecast

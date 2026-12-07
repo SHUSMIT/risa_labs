@@ -1,0 +1,14 @@
+file,sheet,field,rows,bad_parse,min_excel_serial,max_excel_serial,outside_2025-01-15_to_2025-04-20
+Attendee Dataset.xlsx,People,first_seen_at,3685,0,45677.375,45760.41666666667,0
+Attendee Dataset.xlsx,Daily Marketing,activity_date,483,0,45677.0,45765.0,0
+Attendee Dataset.xlsx,Interest and Engagement,occurred_at,11650,0,45677.375,45759.54166666667,0
+Attendee Dataset.xlsx,Registrations,registered_at,2840,0,45677.41666666667,45757.41666666667,0
+Attendee Dataset.xlsx,Registration History,effective_at,5911,0,45677.41666666667,45758.625,0
+Attendee Dataset.xlsx,Check-ins,occurred_at,3390,0,45759.41666666667,45760.749803240746,0
+Sponsor Dataset.xlsx,Brands,created_at,180,0,45672.33333333333,45746.33333333333,0
+Sponsor Dataset.xlsx,Sponsor contacts,created_at,270,0,45672.34375,45746.34375,0
+Sponsor Dataset.xlsx,Sponsor interactions,occurred_at,953,0,45677.41666666667,45760.42013888889,0
+Sponsor Dataset.xlsx,Brand qualification,effective_at,434,0,45672.35416666667,45767.75,0
+Sponsor Dataset.xlsx,Partner opportunities,created_at,58,0,45678.375,45740.375,0
+Sponsor Dataset.xlsx,Opportunity history,effective_at,230,0,45678.5,45750.5,0
+Sponsor Dataset.xlsx,Sponsor activations,linked_at,3,0,45718.5,45750.5,0

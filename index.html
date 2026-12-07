@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampusFest Growth Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">C</span><span>CampusFest<small>Growth Center</small></span></a>
+    <nav class="nav">
+      <button class="nav-item active" data-page="overview"><svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 11h6v6H3z"/></svg>Overview</button>
+      <button class="nav-item" data-page="campaigns"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg>Campaigns<span class="nav-count" id="nav-campaigns"></span></button>
+      <button class="nav-item" data-page="plan"><svg viewBox="0 0 20 20"><path d="M3 16l4-5 4 3 6-8"/></svg>Plan &amp; bets</button>
+      <button class="nav-item" data-page="work"><svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h8"/></svg>Work queue<span class="nav-count" id="nav-tasks"></span></button>
+      <button class="nav-item" data-page="analyst"><svg viewBox="0 0 20 20"><path d="M10 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Growth Analyst</button>
+      <button class="nav-item" data-page="data"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg>Data</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="event-card"><strong id="side-event">CampusFest</strong><small id="side-dates">Bengaluru</small></div>
+      <div class="sync" id="sync-state"><i></i><span>Saved</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span id="crumb-page">Overview</span></div>
+      <div class="top-actions">
+        <span class="source-pill" id="source-pill">Attendee Dataset.xlsx</span>
+        <button class="button quiet" id="export-button">Export</button>
+        <button class="button primary" data-page="analyst">Ask the analyst</button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="page-overview">
+      <div class="page-head"><div><h1>Growth overview</h1><p class="sub" id="overview-sub"></p></div><div class="actions"><button class="button quiet" id="edit-goals">Edit goals</button></div></div>
+      <div class="kpi-grid" id="kpis"></div>
+      <div class="grid g-2-1">
+        <article class="card">
+          <div class="card-head"><div><h2>Conversion funnel</h2><p class="hint">Unique external people, latest registration status</p></div></div>
+          <div id="funnel" class="funnel"></div>
+          <div class="divider"></div>
+          <div class="card-head tight"><div><h3>Top of funnel</h3><p class="hint">Campaign activity events</p></div></div>
+          <div id="top-funnel" class="top-funnel"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>Where people drop out</h2><p class="hint">Largest leak first</p></div></div>
+          <div id="leaks" class="leaks"></div>
+        </article>
+      </div>
+      <div class="grid g-2">
+        <article class="card">
+          <div class="card-head"><div><h2>Registration pacing</h2><p class="hint">Cumulative, end of each week vs goal in force</p></div><div class="legend" id="pace-legend"></div></div>
+          <div class="chart" id="pace-chart"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>Spend vs budget</h2><p class="hint">Cumulative net spend vs approved budget</p></div><div class="legend" id="spend-legend"></div></div>
+          <div class="chart" id="spend-chart"></div>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head"><div><h2>Channel performance</h2><p class="hint">First-touch attribution · status uses the thresholds on Campaigns</p></div><button class="link" data-page="campaigns">Manage campaigns →</button></div>
+        <div class="table-wrap"><table class="table" id="overview-table"></table></div>
+      </article>
+      <div class="grid g-2">
+        <article class="card"><div class="card-head"><div><h2>Signals this week</h2></div></div><div id="signals" class="signals"></div></article>
+        <article class="card"><div class="card-head"><div><h2>Next actions</h2></div><button class="link" data-page="work">Open queue →</button></div><div id="next-tasks"></div></article>
+      </div>
+    </section>
+
+    <!-- CAMPAIGNS -->
+    <section class="page" id="page-campaigns">
+      <div class="page-head"><div><h1>Campaigns</h1><p class="sub">Edit live campaign data, compare efficiency, decide what to scale, change or stop.</p></div><div class="actions"><button class="button quiet" id="reset-overrides">Reset edits</button><button class="button primary" id="add-campaign">+ New campaign</button></div></div>
+      <div class="kpi-grid small" id="campaign-kpis"></div>
+      <article class="card">
+        <div class="card-head"><div><h2>All campaigns</h2><p class="hint">Click a value to edit it. Totals, funnel, plan and analyst update instantly.</p></div></div>
+        <div class="table-wrap"><table class="table editable" id="campaign-table"></table></div>
+      </article>
+      <div class="grid g-2">
+        <article class="card">
+          <div class="card-head"><div><h2>Cost per verified attendee</h2><p class="hint">Spend ÷ attributed attendees · line = blended</p></div></div>
+          <div class="chart" id="cpa-chart"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>Decision thresholds</h2><p class="hint">Applied to every campaign and to the analyst's advice</p></div></div>
+          <div class="thresholds" id="thresholds"></div>
+        </article>
+      </div>
+      <article class="card" id="planned-card">
+        <div class="card-head"><div><h2>Planned campaigns</h2><p class="hint">New initiatives with owner, dates, budget and expected attendees. Kept separate from actuals.</p></div></div>
+        <div id="planned-list"></div>
+      </article>
+    </section>
+
+    <!-- PLAN -->
+    <section class="page" id="page-plan">
+      <div class="page-head"><div><h1>Plan &amp; bets</h1><p class="sub">Next-edition budget allocation, projected funnel and the five ranked bets.</p></div><div class="actions seg" id="plan-presets"><button data-preset="base">Base case</button><button data-preset="stretch">Stretch</button><button data-preset="actual">2025 mix</button></div></div>
+      <div class="kpi-grid" id="plan-kpis"></div>
+      <div class="grid g-2-1">
+        <article class="card">
+          <div class="card-head"><div><h2>Budget allocation</h2><p class="hint">Edit spend per channel; marginal cost rises above 2025 spend</p></div></div>
+          <div class="table-wrap"><table class="table editable" id="plan-table"></table></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>Plan inputs</h2></div></div>
+          <div class="form-grid" id="plan-inputs"></div>
+          <div class="divider"></div>
+          <div id="plan-funnel" class="plan-funnel"></div>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-head"><div><h2>Five bets, ranked</h2><p class="hint">Incremental verified attendees vs 2025, from the allocation above</p></div></div>
+        <div id="bets" class="bets"></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2>Close the current goal gap</h2><p class="hint">How many more confirmations a goal needs at a given show-up rate</p></div></div>
+        <div class="gap" id="gap"></div>
+      </article>
+    </section>
+
+    <!-- WORK -->
+    <section class="page" id="page-work">
+      <div class="page-head"><div><h1>Work queue</h1><p class="sub">Owned, dated actions linked to campaigns.</p></div><div class="actions"><button class="button primary" id="add-task">+ New task</button></div></div>
+      <div class="kpi-grid small" id="task-kpis"></div>
+      <article class="card">
+        <div class="toolbar"><div class="seg" id="task-filter"><button data-filter="open" class="on">Open</button><button data-filter="all">All</button><button data-filter="done">Done</button></div><select id="task-owner-filter"></select></div>
+        <div class="table-wrap"><table class="table" id="task-table"></table></div>
+      </article>
+    </section>
+
+    <!-- ANALYST -->
+    <section class="page" id="page-analyst">
+      <div class="analyst">
+        <aside class="threads card">
+          <button class="button primary block" id="new-chat">+ New chat</button>
+          <div class="threads-label">Recent</div>
+          <div id="thread-list" class="thread-list"></div>
+          <div class="threads-label">Memory</div>
+          <div id="memory-list" class="memory-list"></div>
+        </aside>
+        <article class="chat card">
+          <div class="chat-scroll" id="chat-scroll"><div id="chat-messages" class="chat-messages"></div></div>
+          <div class="chips" id="chips">
+            <button data-q="Where are we against our goals?">Goal progress</button>
+            <button data-q="Which campaigns should we scale and which should we stop?">Scale or stop</button>
+            <button data-q="What is the biggest bottleneck in the funnel?">Biggest bottleneck</button>
+            <button data-q="How did weekly registrations trend before the event?">Weekly trend</button>
+            <button data-q="What should we do next? Create a task for it.">Next action</button>
+          </div>
+          <form class="composer" id="chat-form"><textarea id="chat-input" rows="1" placeholder="Ask about campaigns, funnel, budget, plan or tasks…"></textarea><button type="submit" id="send" aria-label="Send">↑</button></form>
+        </article>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section class="page" id="page-data">
+      <div class="page-head"><div><h1>Data</h1><p class="sub">Active source workbook, refresh and metric definitions.</p></div><div class="actions"><a class="button quiet" href="/Attendee%20Dataset.xlsx">Download original</a><label class="button primary" for="upload">Upload new workbook<input type="file" id="upload" accept=".xlsx" hidden></label></div></div>
+      <div class="grid g-2">
+        <article class="card"><div class="card-head"><div><h2>Active source</h2></div><button class="link" id="reset-dataset" hidden>Restore original</button></div><div id="data-facts" class="facts"></div></article>
+        <article class="card"><div class="card-head"><div><h2>Metric definitions</h2></div></div>
+          <dl class="defs">
+            <dt>Identified</dt><dd>Distinct external person IDs.</dd>
+            <dt>Registered</dt><dd>Distinct external registration IDs.</dd>
+            <dt>Confirmed</dt><dd>Latest status version per registration is “confirmed”.</dd>
+            <dt>Verified attendee</dt><dd>Distinct external person with an admitted + verified check-in.</dd>
+            <dt>Show-up rate</dt><dd>Confirmed registrants who attended ÷ confirmed registrants.</dd>
+            <dt>Walk-in</dt><dd>Verified attendee without a confirmed registration.</dd>
+            <dt>Spend</dt><dd>Net posted spend per unique activity ID (credits included).</dd>
+            <dt>Cost / attendee</dt><dd>Campaign spend ÷ first-touch attributed attendees.</dd>
+          </dl>
+        </article>
+      </div>
+      <article class="card"><div class="card-head"><div><h2>Record counts</h2><p class="hint">Raw rows vs unique IDs after removing import retries</p></div></div><div class="table-wrap"><table class="table" id="quality-table"></table></div></article>
+    </section>
+  </main>
+</div>
+<div id="modal-root"></div>
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

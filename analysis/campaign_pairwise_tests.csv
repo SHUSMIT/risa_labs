@@ -1,0 +1,22 @@
+campaign_a,campaign_b,fisher_p,holm_adjusted_p
+Paid Social,College Partnerships,9.914653364611532e-34,2.0820772065684216e-32
+Creator Partners,College Partnerships,1.0575275802013827e-23,2.1150551604027656e-22
+Paid Social,Student Referrals,2.5875420515519976e-18,4.9163298979487955e-17
+Paid Social,Community Groups,5.056989074507247e-16,9.102580334113045e-15
+Campus Ambassadors,Paid Social,1.2905535109836029e-15,2.1939409686721248e-14
+Paid Social,Organic Search,2.202414236365639e-15,3.5238627781850227e-14
+Creator Partners,Student Referrals,5.998727059010235e-13,8.998090588515353e-12
+Creator Partners,Community Groups,2.2597005472701837e-12,3.163580766178257e-11
+Creator Partners,Organic Search,1.9405378678330028e-11,2.522699228182904e-10
+Campus Ambassadors,Creator Partners,3.5114271309122525e-10,4.213712557094703e-09
+Campus Ambassadors,College Partnerships,7.2078162301560375e-06,7.928597853171641e-05
+Campus Ambassadors,Community Groups,0.014225818030384843,0.14225818030384843
+College Partnerships,Student Referrals,0.01648063841091949,0.14832574569827542
+College Partnerships,Organic Search,0.05423136786368024,0.43385094290944193
+Campus Ambassadors,Organic Search,0.08531769458748038,0.5972238621123627
+Campus Ambassadors,Student Referrals,0.10116428842031101,0.6069857305218661
+Paid Social,Creator Partners,0.6608264535972841,1.0
+College Partnerships,Community Groups,0.357744287762502,1.0
+Student Referrals,Organic Search,0.8996226185764368,1.0
+Student Referrals,Community Groups,0.33551920075634034,1.0
+Organic Search,Community Groups,0.4531089317533694,1.0
